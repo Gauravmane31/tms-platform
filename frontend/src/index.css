@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans antialiased text-gray-900 bg-white; }
+  h1,h2,h3,h4,h5 { @apply font-display; }
+}
+
+@layer utilities {
+  .text-gradient-saffron {
+    background: linear-gradient(135deg, #f97316 0%, #fbbf24 60%, #f97316 100%);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .animation-delay-200  { animation-delay: 0.2s; }
+  .animation-delay-400  { animation-delay: 0.4s; }
+  .animation-delay-2000 { animation-delay: 2s;   }
+  .animation-delay-4000 { animation-delay: 4s;   }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { @apply bg-gray-100; }
+::-webkit-scrollbar-thumb { @apply bg-blue-900 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-orange-500; }
