@@ -47,9 +47,7 @@ export default function RegistrationModal({ isOpen, onClose }) {
     }
 
     try {
-      await api.post('/caismd/register/', payload, {
-        headers: { 'Content-Type': 'multipart/form-data' }
-      })
+      await api.post('/caismd/register/', payload)
       setSuccess(true)
     } catch (err) {
       setError(err.message || 'Registration failed. Please check your details.')

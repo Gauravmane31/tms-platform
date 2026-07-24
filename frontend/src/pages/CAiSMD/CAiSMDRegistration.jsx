@@ -36,11 +36,7 @@ export default function CAiSMDRegistration() {
     }
 
     try {
-      const response = await api.post('/caismd/register/', submission, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
+      const response = await api.post('/caismd/register/', submission);
       setStatusMsg({ type: 'success', text: response.data.message || 'Registration successful!' });
       setFormData({
         first_name: '', last_name: '', email: '', position: '', affiliation: '',
