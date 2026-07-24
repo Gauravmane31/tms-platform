@@ -18,7 +18,7 @@ export default function CAiSMDContact() {
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
     } catch (err) {
-      setStatus('error');
+      setStatus({ type: 'error', message: err.message || 'Failed to send message. Please try again.' });
     } finally {
       setLoading(false);
     }
@@ -39,9 +39,9 @@ export default function CAiSMDContact() {
               Message sent successfully! The organizers will get back to you soon.
             </div>
           )}
-          {status === 'error' && (
+          {status?.type === 'error' && (
             <div className="mb-6 p-4 rounded-xl font-bold bg-red-100 text-red-800 text-center">
-              Failed to send message. Please try again.
+              {status.message}
             </div>
           )}
 
