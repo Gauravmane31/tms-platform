@@ -36,12 +36,16 @@ export default function RegistrationModal({ isOpen, onClose }) {
     setLoading(true)
     setError(null)
     
-    // Use FormData for file upload
     const payload = new FormData()
-    payload.append('full_name', formData.full_name)
+    const nameParts = formData.full_name.trim().split(' ')
+    const firstName = nameParts[0] || 'Unknown'
+    const lastName = nameParts.slice(1).join(' ') || 'Unknown'
+    
+    payload.append('first_name', firstName)
+    payload.append('last_name', lastName)
     payload.append('email', formData.email)
-    payload.append('academic_level', formData.academic_level)
-    payload.append('presentation_type', formData.presentation_type)
+    payload.append('position', formData.academic_level)
+    payload.append('comments', `Presentation Type: ${formData.presentation_type}`)
     if (file) {
       payload.append('abstract_upload', file)
     }
