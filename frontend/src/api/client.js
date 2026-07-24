@@ -19,11 +19,13 @@ api.interceptors.response.use(
   (error) => {
     const data = error.response?.data
     if (data) {
-      // DRF validation errors come as { field: ["msg"], ... } or { detail: "msg" }
-      const messages = data.detail
-        ? data.detail
-        : Object.values(data).flat().join(' ')
-      error.message = messages || error.message
+      if (data.errors) {
+        error.message = Object.values(data.errors).flat().join(' ')
+      } else if (data.detail) {
+        error.message = data.detail
+      } else {
+        error.message = Object.values(data).filter(v => typeof v === 'string' || Array.isArray(v)).flat().join(' ')
+      }
     }
     return Promise.reject(error)
   }
