@@ -34,6 +34,7 @@ import CAiSMDDownloads from './pages/CAiSMD/CAiSMDDownloads'
 import Archive2022 from './pages/CAiSMD/Archive2022'
 import Archive2022Downloads from './pages/CAiSMD/Archive2022Downloads'
 import Archive2021 from './pages/CAiSMD/Archive2021'
+import Archive2021Downloads from './pages/CAiSMD/Archive2021Downloads'
 
 import CAiSMDFlyer from './pages/CAiSMD/CAiSMDFlyer'
 import CAiSMDWorkshop from './pages/CAiSMD/CAiSMDWorkshop'
@@ -121,6 +122,7 @@ function Layout() {
             <Route path="/caismd/caismd2022" element={<Archive2022 />} />
             <Route path="/caismd/caismd2022/downloads" element={<Archive2022Downloads />} />
             <Route path="/caismd/caismd2021" element={<Archive2021 />} />
+            <Route path="/caismd/caismd2021/downloads" element={<Archive2021Downloads />} />
             
             {/* Catch-all 404 Route */}
             <Route path="*" element={<NotFound />} />

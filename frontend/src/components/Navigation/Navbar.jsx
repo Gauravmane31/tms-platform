@@ -30,7 +30,10 @@ const NAV_ITEMS = [
           { label: 'Overview', to: '/caismd/caismd2022' },
           { label: 'Downloads', to: '/caismd/caismd2022/downloads' }
       ] },
-      { label: 'CAiS (2021)', to: '/caismd/caismd2021' },
+      { label: 'CAiS (2021)', to: '/caismd/caismd2021', subDropdown: [
+          { label: 'Overview', to: '/caismd/caismd2021' },
+          { label: 'Downloads', to: '/caismd/caismd2021/downloads' }
+      ] },
     ]
   }
 ];

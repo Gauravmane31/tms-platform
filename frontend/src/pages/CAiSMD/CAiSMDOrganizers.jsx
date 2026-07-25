@@ -1,6 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+import fideleImg from '../../assets/Organizers/FideleNtie-Kang.png';
+import juttaImg from '../../assets/Organizers/JuttaLudwig-Muller.png';
+
 export default function CAiSMDOrganizers() {
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
@@ -15,8 +18,8 @@ export default function CAiSMDOrganizers() {
           <div className="text-center space-y-6 bg-white p-10 rounded-3xl shadow-sm border border-slate-100">
              <h2 className="text-2xl font-black text-slate-800">Fidele Ntie-Kang</h2>
              <p className="text-amber-600 font-bold uppercase tracking-wider text-sm">Workshop Organizer</p>
-             <div className="w-48 h-48 bg-slate-300 rounded-full mx-auto border-[6px] border-slate-50 flex items-center justify-center relative overflow-hidden">
-                <span className="text-5xl font-black text-slate-400 opacity-20">F</span>
+             <div className="w-48 h-48 bg-slate-100 rounded-full mx-auto border-[6px] border-slate-50 flex items-center justify-center relative overflow-hidden shadow-md">
+                <img src={fideleImg} alt="Fidele Ntie-Kang" className="w-full h-full object-cover" />
              </div>
              <p className="text-slate-600 leading-relaxed text-justify mt-6">
                 Fidele Ntie-Kang is one of the organizers of the online workshop "Computational Applications in Secondary Metabolite Discovery (CAiSMD)". He currently heads the Molecular Simulations Laboratory, Chemistry Department, University of Buea (Cameroon). His Ph.D. was based on molecular modeling of anti-tubercular drug targets to design novel inhibitors... A major contribution of his research team has been the development of the African natural products database.
@@ -26,8 +29,8 @@ export default function CAiSMDOrganizers() {
           <div className="text-center space-y-6 bg-white p-10 rounded-3xl shadow-sm border border-slate-100">
              <h2 className="text-2xl font-black text-slate-800">Jutta Ludwig-Müller</h2>
              <p className="text-amber-600 font-bold uppercase tracking-wider text-sm">Professor & Workshop Organizer</p>
-             <div className="w-48 h-48 bg-slate-300 rounded-full mx-auto border-[6px] border-slate-50 flex items-center justify-center relative overflow-hidden">
-                <span className="text-5xl font-black text-slate-400 opacity-20">J</span>
+             <div className="w-48 h-48 bg-slate-100 rounded-full mx-auto border-[6px] border-slate-50 flex items-center justify-center relative overflow-hidden shadow-md">
+                <img src={juttaImg} alt="Jutta Ludwig-Müller" className="w-full h-full object-cover" />
              </div>
              <p className="text-slate-600 leading-relaxed text-justify mt-6">
                 Prof. Jutta Ludwig-Müller is one of the organizers of CAiSMD. From 1999, she has been a Professor of Plant Physiology at the Technical University Dresden (Germany). Her research focuses on mechanisms leading to plant-pathogen interactions... She is also interested in the roles of auxins and glucosinolates during plant development.
