@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { ChevronDown } from 'lucide-react';
 import api from '../../api/client';
 import tmsImage from '../../assets/tms.png';
@@ -161,7 +162,7 @@ export default function FAQs() {
             ))
           )}
           <div className="text-center mt-12 text-slate-500">
-            <p>Still have questions? Feel free to <a href="/caismd/contact" className="text-amber-600 font-bold hover:underline">contact us</a>.</p>
+            <p>Still have questions? Feel free to <Link to="/caismd/contact" className="text-amber-600 font-bold hover:underline">contact us</Link>.</p>
           </div>
         </div>
       </div>
