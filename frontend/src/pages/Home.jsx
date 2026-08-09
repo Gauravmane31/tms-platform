@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Rocket, Briefcase, Users, BookOpen, TrendingUp, ChevronRight, Star } from 'lucide-react'
+import { ArrowRight, Rocket, Briefcase, Users, BookOpen, TrendingUp, ChevronRight, Star, MapPin } from 'lucide-react'
 import api from '../api/client'
 import Meta from '../components/SEO/Meta'
+import IndiaMap from '../components/IndiaMap'
 
 /* ─── Variants ─── */
 const fadeUp  = { hidden:{ opacity:0, y:32 }, show:{ opacity:1, y:0, transition:{ duration:0.65, ease:[0.22,1,0.36,1] } } }
@@ -76,8 +77,9 @@ export default function Home() {
           <div className="w-[560px] h-[560px] rounded-full border-[36px] border-white" />
         </motion.div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 lg:py-36">
-          <motion.div variants={stagger} initial="hidden" animate="show" className="max-w-3xl">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-36 lg:py-52">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <motion.div variants={stagger} initial="hidden" animate="show">
 
             {/* Tag */}
             <motion.div variants={fadeIn}
@@ -121,6 +123,49 @@ export default function Home() {
               </motion.div>
             </motion.div>
           </motion.div>
+
+          {/* ── India Map Panel ── */}
+          <motion.div
+            initial={{ opacity:0, x:60 }}
+            animate={{ opacity:1, x:0 }}
+            transition={{ duration:0.9, ease:[0.22,1,0.36,1], delay:0.3 }}
+            className="hidden lg:flex flex-col items-center gap-4"
+          >
+            {/* glassy card */}
+            <div className="relative w-full max-w-xl rounded-3xl border border-white/20 bg-white/8 backdrop-blur-md shadow-2xl p-4 overflow-hidden">
+              {/* shimmer ring */}
+              <motion.div
+                animate={{ rotate:360 }}
+                transition={{ duration:30, repeat:Infinity, ease:'linear' }}
+                className="absolute -top-16 -right-16 w-48 h-48 rounded-full border-2 border-orange-400/20 pointer-events-none"
+              />
+              <div className="text-center mb-2">
+                <span className="inline-flex items-center gap-1.5 text-orange-300 text-[11px] font-bold tracking-widest uppercase">
+                  <MapPin size={10}/> Interactive India Map
+                </span>
+              </div>
+              <IndiaMap onStateClick={({ name }) => console.log('Clicked:', name)} />
+              <p className="text-center text-blue-200/60 text-[11px] mt-2">Hover or click any state to explore</p>
+            </div>
+
+            {/* small stat pills below map */}
+            <div className="flex gap-3">
+              {[
+                { emoji:'🗺️', label:'28 States' },
+                { emoji:'⚡', label:'8 UTs' },
+                { emoji:'🌏', label:'Pan India' },
+              ].map(({ emoji, label }) => (
+                <motion.div
+                  key={label}
+                  whileHover={{ y:-2, scale:1.05 }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white/80 text-xs font-semibold backdrop-blur-sm"
+                >
+                  {emoji} {label}
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+          </div>
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-white to-transparent pointer-events-none" />
